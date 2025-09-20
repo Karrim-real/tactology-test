@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Services\TaskManagerService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -23,8 +24,10 @@ class TaskManagementController extends Controller
         try {
             $tasks = $this->taskManagerService->Tasks($request);
             // return view('index', compact('tasks'));
-            $task = $this->taskManagerService->Tasks($request);
-            return $this->SuccessResponse('Task Created', $task);
+            $blogs = $this->taskManagerService->Tasks($request);
+            $categories = Category::all();
+            // return $this->SuccessResponse('Task Created', $task);
+            return view('index', compact('blogs', 'categories'));
         } catch (\Throwable $th) {
             return $this->ErrorResponse($th->getMessage(), 500);
         }
